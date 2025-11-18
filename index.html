@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario de Contacto con QR</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="card">
+        <h1>Formulario de Contacto</h1>
+        <p class="subtitle">
+          Completa los datos y presiona enviar para obtener un código QR que
+          guarda el contacto en tu smartphone.
+        </p>
+        <form id="contact-form" autocomplete="on">
+          <div class="grid">
+            <label>
+              Nombre(s)
+              <input
+                type="text"
+                name="firstName"
+                placeholder="Oliver Manuel"
+                required
+              />
+            </label>
+            <label>
+              Apellidos
+              <input
+                type="text"
+                name="lastName"
+                placeholder="De La Cruz Hernandez"
+                required
+              />
+            </label>
+          </div>
+          <label>
+            Empresa / Organización
+            <input
+              type="text"
+              name="organization"
+              placeholder="Layer 8 Tech"
+            />
+          </label>
+          <label>
+            Cargo
+            <input type="text" name="role" placeholder="Gerente de Ventas" />
+          </label>
+          <div class="grid">
+            <label>
+              Correo electrónico
+              <input
+                type="email"
+                name="email"
+                placeholder="oliver@example.com"
+                required
+              />
+            </label>
+            <label>
+              Teléfono
+              <input
+                type="tel"
+                name="phone"
+                placeholder="+1 849 502 7788"
+                required
+              />
+            </label>
+          </div>
+          <label>
+            Dirección
+            <textarea
+              name="address"
+              rows="2"
+              placeholder="Calle 123, Zona Colonial, DN"
+            ></textarea>
+          </label>
+          <button type="submit" class="btn">Enviar y Generar QR</button>
+        </form>
+      </section>
+
+      <section class="card qr-card">
+        <h2>Código QR</h2>
+        <div id="qr-preview" class="qr-preview">
+          <p>Tu código aparecerá aquí.</p>
+        </div>
+        <p class="hint">
+          Escanéalo con tu celular. La mayoría de cámaras lo reconocen e
+          iniciarán el proceso para guardar el contacto automáticamente.
+        </p>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
+
